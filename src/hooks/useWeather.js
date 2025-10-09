@@ -1,5 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { fetchWeather } from "../api/fetchWeather";
+
 export const useWeather = () => {
     const {
         data: weatherData,
@@ -8,8 +9,7 @@ export const useWeather = () => {
         isSuccess: weatherIsSuccess
     } = useQuery({
         queryKey: ["weather"],
-        queryFn: fetchWeather,
-        enabled: true
+        queryFn: fetchWeather
     });
 
     return { weatherData, weatherError, weatherIsPending, weatherIsSuccess };

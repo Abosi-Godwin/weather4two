@@ -13,7 +13,7 @@ const WeatherProvider = ({ children }) => {
         useWeather();
 
     const weatherDatas = fetchedWeather || weatherData;
-
+    //console.log(fetchedWeather, weatherData);
     return (
         <WeatherContext.Provider
             value={{
@@ -26,7 +26,7 @@ const WeatherProvider = ({ children }) => {
                 weatherIsSuccess
             }}
         >
-            <div  className="bg-bahama-blue-50">{children}</div>
+            <div className="bg-bahama-blue-50">{children}</div>
         </WeatherContext.Provider>
     );
 };

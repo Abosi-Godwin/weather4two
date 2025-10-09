@@ -6,6 +6,7 @@ import { getWeatherInfo } from "../utils/getWeatherInfos";
 import { formatDate } from "../utils/dateFormat";
 const WeatherCard = () => {
     const { weatherDatas } = useWeatherContext();
+   
 
     const locationInfo = weatherDatas?.city;
     const todayWeatherInfo = weatherDatas?.list?.at(0);
@@ -15,7 +16,7 @@ const WeatherCard = () => {
     const weatherIcons = getWeatherIcons(todayWeatherInfo?.weather[0]?.main);
 
     return (
-        <div className="bg-bahama-blue-100 rounded-md">
+        <div className="bg-white rounded-md">
             <div className="flex items-center justify-center flex-col gap-1 pt-4">
                 <div className="flex gap-1">
                     <h1 className="font-bold">{locationInfo?.name},</h1>

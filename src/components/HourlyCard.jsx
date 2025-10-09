@@ -17,10 +17,15 @@ const HourlyCard = ({ data: todayData }) => {
     const { weatherDatas } = useWeatherContext();
 
     const { getReport, report, gettingReport } = useGetReport();
+
     const weatherInfos = getWeatherInfo(todayData);
+
     const weatherCelsius = weatherInfos[0];
+
     const otherWeatherInfos = weatherInfos.slice(1);
+
     const weatherIcons = getWeatherIcons(todayData?.weather[0]?.main);
+
     const date = formatDate(todayData.dt_txt);
 
     const openReportHandler = useCallback(() => {
@@ -30,7 +35,7 @@ const HourlyCard = ({ data: todayData }) => {
     }, [openReport]);
 
     return (
-        <div className="p-4 bg-bahama-blue-50 rounded-md">
+        <div className="p-4 bg-white rounded-md">
             {openReport && (
                 <AiReport
                     date={date}
@@ -66,7 +71,7 @@ const HourlyCard = ({ data: todayData }) => {
                                     className="p-1 rounded-full
                                 bg-bahama-blue-100 mr-1"
                                 >
-                                    {info.icon}
+                                    {info?.icon}
                                 </span>
                                 {info.label}:
                             </span>

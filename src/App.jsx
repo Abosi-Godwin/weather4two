@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { ToastContainer } from "react-toastify";
-
+ 
+import Toast from "./components/Toast";
 import Header from "./components/Header";
 import WeatherInfo from "./components/WeatherInfo";
 
@@ -12,11 +12,9 @@ function App() {
     return (
         <QueryClientProvider client={queryClient}>
             <WeatherProvider>
-                
-                    <Header />
-                    <WeatherInfo />
-                    <ToastContainer />
-                
+                <Header />
+                <WeatherInfo />
+                <Toast />
             </WeatherProvider>
         </QueryClientProvider>
     );

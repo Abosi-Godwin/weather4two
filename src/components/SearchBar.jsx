@@ -4,16 +4,18 @@ import { toast } from "react-toastify";
 import { useWeatherContext } from "../contexts/weatherContext";
 
 import { getApiURL } from "../utils/url";
+
 const SearchBar = () => {
     const [searchedCity, setSearchedCity] = useState("");
-    const { getWeather } = useWeatherContext();
+
+    const { getWeather, fetchedWeather, weatherData } = useWeatherContext();
 
     const handleSearch = () => {
         if (searchedCity.length === 0 || searchedCity === "") {
-          toast ("Hello");
-          return
-          
+            toast.warning("Type the city's name!!!");
+            return;
         }
+
         const apiUrl = getApiURL(searchedCity.toLowerCase());
         getWeather(apiUrl);
         setSearchedCity("");

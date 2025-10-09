@@ -1,4 +1,3 @@
-import axios from "axios";
 import { getApiURL } from "../utils/url";
 const apiURL = getApiURL();
 
@@ -14,4 +13,3 @@ export const fetchWeather = async () => {
         console.error("Fetch error:", error);
     }
 };
- 
